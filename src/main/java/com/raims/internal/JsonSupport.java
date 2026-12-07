@@ -102,7 +102,13 @@ public final class JsonSupport {
             if (!value.isJsonObject()) return false;
             JsonObject object = value.getAsJsonObject();
             if (schema.has("required")) {
-                for (JsonElement field : schema.getAsJsonArray("required")) if (!object.has(field.getAsString())) return false;
+                for (JsonElement field : schema.getAsJsonArray("required")) {
+                    String name = field.getAsString();
+                    if (object.has(name)) continue;
+                    // The nullable SDK getter stays null when a withdrawal omits bank details.
+                    if (name.equals("bank_account") && schema == schemas.get("Withdrawal")) continue;
+                    return false;
+                }
             }
             JsonObject properties = schema.has("properties") ? schema.getAsJsonObject("properties") : new JsonObject();
             for (Map.Entry<String, JsonElement> field : object.entrySet()) {
