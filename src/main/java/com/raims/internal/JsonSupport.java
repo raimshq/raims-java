@@ -13,7 +13,10 @@ import com.raims.exception.UnexpectedResponseException;
 import java.io.IOException;
 import java.io.StringReader;
 import java.math.BigDecimal;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 /** Strict JSON parsing and structural contract validation. */
 public final class JsonSupport {
@@ -59,30 +62,43 @@ public final class JsonSupport {
     }
 
     public static void validate(JsonElement value, JsonObject schema, JsonObject schemas, ApiResponse response) {
-        if (!matches(value, schema, schemas, 0)) {
+        if (!matches(value, schema, schemas, 0, false)) {
             throw new UnexpectedResponseException("The API response does not match the published structure.", response);
         }
     }
 
-    private static boolean matches(JsonElement value, JsonObject schema, JsonObject schemas, int depth) {
+    static void validateRequest(JsonObject value, JsonObject schema, JsonObject schemas) {
+        if (!matches(value, schema, schemas, 0, false)) {
+            throw new IllegalArgumentException("Request body fields do not match the published JSON structure.");
+        }
+    }
+
+    private static boolean matches(JsonElement value, JsonObject schema, JsonObject schemas, int depth, boolean compareValues) {
         if (depth > 100) return false;
         if (schema.has("$ref")) {
             String ref = schema.get("$ref").getAsString();
             if (!ref.startsWith("#/components/schemas/")) return false;
             JsonElement target = schemas.get(ref.substring("#/components/schemas/".length()).replace("~1", "/").replace("~0", "~"));
-            return target != null && matches(value, target.getAsJsonObject(), schemas, depth + 1);
+            if (target == null || !matches(value, target.getAsJsonObject(), schemas, depth + 1, compareValues)) return false;
         }
+        if (schema.has("not") && matches(value, schema.getAsJsonObject("not"), schemas, depth + 1, true)) return false;
+        if (compareValues && schema.has("const") && !equalsJsonScalar(value, schema.get("const"))) return false;
         for (String composition : new String[] {"anyOf", "oneOf"}) {
             if (schema.has(composition)) {
-                for (JsonElement variant : schema.getAsJsonArray(composition)) {
-                    if (matches(value, variant.getAsJsonObject(), schemas, depth + 1)) return true;
+                JsonArray alternatives = schema.getAsJsonArray(composition);
+                boolean compareBranches = compareValues || hasSeveralNonNullAlternatives(alternatives);
+                boolean matched = false;
+                for (JsonElement variant : alternatives) {
+                    if (!matches(value, variant.getAsJsonObject(), schemas, depth + 1, compareBranches)) continue;
+                    if (matched && composition.equals("oneOf")) return false;
+                    matched = true;
                 }
-                return false;
+                if (!matched) return false;
             }
         }
         if (schema.has("allOf")) {
             for (JsonElement variant : schema.getAsJsonArray("allOf")) {
-                if (!matches(value, variant.getAsJsonObject(), schemas, depth + 1)) return false;
+                if (!matches(value, variant.getAsJsonObject(), schemas, depth + 1, compareValues)) return false;
             }
         }
         boolean nullable = schema.has("nullable") && schema.get("nullable").getAsBoolean();
@@ -97,16 +113,13 @@ public final class JsonSupport {
             } else type = types.getAsString();
         }
         if (value == null || value.isJsonNull()) return nullable || "null".equals(type) || type == null;
-        if (type == null) return true;
-        if (type.equals("object")) {
+        if ("object".equals(type) || type == null && value.isJsonObject()) {
             if (!value.isJsonObject()) return false;
             JsonObject object = value.getAsJsonObject();
             if (schema.has("required")) {
                 for (JsonElement field : schema.getAsJsonArray("required")) {
                     String name = field.getAsString();
                     if (object.has(name)) continue;
-                    // The nullable SDK getter stays null when a withdrawal omits bank details.
-                    if (name.equals("bank_account") && schema == schemas.get("Withdrawal")) continue;
                     return false;
                 }
             }
@@ -116,18 +129,20 @@ public final class JsonSupport {
                 if (child == null && schema.has("additionalProperties") && schema.get("additionalProperties").isJsonObject()) {
                     child = schema.getAsJsonObject("additionalProperties");
                 }
-                if (child != null && !matches(field.getValue(), child, schemas, depth + 1)) return false;
+                if (child != null && !matches(field.getValue(), child, schemas, depth + 1, compareValues)) return false;
             }
             return true;
         }
-        if (type.equals("array")) {
+        if ("array".equals(type) || type == null && value.isJsonArray()) {
             if (!value.isJsonArray()) return false;
             JsonObject child = schema.has("items") ? schema.getAsJsonObject("items") : new JsonObject();
-            for (JsonElement item : value.getAsJsonArray()) if (!matches(item, child, schemas, depth + 1)) return false;
+            for (JsonElement item : value.getAsJsonArray()) if (!matches(item, child, schemas, depth + 1, compareValues)) return false;
             return true;
         }
         if (!value.isJsonPrimitive()) return false;
         JsonPrimitive primitive = value.getAsJsonPrimitive();
+        if (compareValues && primitive.isString() && !matchesString(primitive.getAsString(), schema)) return false;
+        if (type == null) return true;
         if (type.equals("string")) return primitive.isString();
         if (type.equals("boolean")) return primitive.isBoolean();
         if (type.equals("number")) return primitive.isNumber();
@@ -137,5 +152,36 @@ public final class JsonSupport {
             catch (ArithmeticException | NumberFormatException error) { return false; }
         }
         return false;
+    }
+
+    private static boolean hasSeveralNonNullAlternatives(JsonArray alternatives) {
+        int count = 0;
+        for (JsonElement alternative : alternatives) {
+            JsonElement type = alternative.getAsJsonObject().get("type");
+            if (!new JsonPrimitive("null").equals(type) && ++count > 1) return true;
+        }
+        return false;
+    }
+
+    private static boolean equalsJsonScalar(JsonElement left, JsonElement right) {
+        if (left.isJsonPrimitive() && left.getAsJsonPrimitive().isNumber()
+                && right.isJsonPrimitive() && right.getAsJsonPrimitive().isNumber()) {
+            return left.getAsBigDecimal().compareTo(right.getAsBigDecimal()) == 0;
+        }
+        return left.equals(right);
+    }
+
+    private static boolean matchesString(String value, JsonObject schema) {
+        if (schema.has("pattern") && !Pattern.compile(schema.get("pattern").getAsString()).matcher(value).find()) return false;
+        if (schema.has("format") && "uri".equals(schema.get("format").getAsString())) {
+            // Match the server's trimming before checking a redirect URI.
+            value = value.replaceFirst("^[\\x{0009}-\\x{000D}\\p{Z}\\x{0085}]+|[\\x{0009}-\\x{000D}\\p{Z}\\x{0085}]+$", "");
+            try {
+                if (!new URI(value).isAbsolute()) return false;
+            } catch (URISyntaxException error) {
+                return false;
+            }
+        }
+        return !schema.has("maxLength") || value.length() <= schema.get("maxLength").getAsInt();
     }
 }

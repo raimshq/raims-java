@@ -6,7 +6,7 @@ public final class WithdrawalDestination extends com.raims.ApiResource {
     public WithdrawalDestination(com.google.gson.JsonObject data, com.raims.ApiResponse response) { super(data, response); }
     /** Identificador público do destino, com prefixo wdst_. Use-o para consultar este destino; ele não identifica uma solicitação de saque. */
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
-    /** Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL). */
+    /** Tipo da chave Pix elegível. A consulta retorna CNPJ. */
     public String getKeyType() { return (data.get("key_type") == null || data.get("key_type").isJsonNull() ? null : data.get("key_type").getAsString()); }
     /** Chave Pix parcialmente ocultada. A consulta não retorna o valor completo. */
     public String getKeyMasked() { return (data.get("key_masked") == null || data.get("key_masked").isJsonNull() ? null : data.get("key_masked").getAsString()); }

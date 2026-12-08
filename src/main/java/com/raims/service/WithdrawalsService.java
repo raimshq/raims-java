@@ -4,9 +4,9 @@ package com.raims.service;
 public final class WithdrawalsService {
     private final com.raims.internal.ApiRequestor requestor;
     public WithdrawalsService(com.raims.internal.ApiRequestor requestor) { this.requestor = java.util.Objects.requireNonNull(requestor); }
-    /** Solicitar saque. Solicite um saque Pix para a chave padrão da própria empresa cadastrada no Dashboard. O valor solicitado inclui a tarifa. Para exigir o destino padrão que você conferiu, informe expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente. */
+    /** Solicitar saque. Solicite um saque para a chave Pix padrão cadastrada no Dashboard. A chave deve ser do tipo CNPJ e corresponder ao CNPJ da própria empresa. O valor solicitado inclui a tarifa. Para vincular o pedido ao destino padrão que você conferiu, envie expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente. */
     public com.raims.model.Withdrawal create(com.raims.param.CreateWithdrawalParams params) { return create(params, null); }
-    /** Solicitar saque. Solicite um saque Pix para a chave padrão da própria empresa cadastrada no Dashboard. O valor solicitado inclui a tarifa. Para exigir o destino padrão que você conferiu, informe expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente. */
+    /** Solicitar saque. Solicite um saque para a chave Pix padrão cadastrada no Dashboard. A chave deve ser do tipo CNPJ e corresponder ao CNPJ da própria empresa. O valor solicitado inclui a tarifa. Para vincular o pedido ao destino padrão que você conferiu, envie expected_destination_id. Guarde o identificador e acompanhe o mesmo saque enquanto o resultado estiver pendente. */
     public com.raims.model.Withdrawal create(com.raims.param.CreateWithdrawalParams params, com.raims.RequestOptions options) {
         return requestor.request("CreateWithdrawal", java.util.Map.of(), params, options, com.raims.model.Withdrawal::new);
     }

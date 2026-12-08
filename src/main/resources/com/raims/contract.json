@@ -1,7 +1,7 @@
 {
   "source": {
-    "revision": "355167fd10db87fb00dc18384b5cccb852326f4c",
-    "sha256": "907609f20b18d9b08d6c748901fb6488b7a386417261e8fef5e99348834fb7f7"
+    "revision": "769464a01df4a36b790cc995e312f5d9d12ab67e",
+    "sha256": "5def91da53c7f6415c77a93b95d33c3a9a01e6cc026e5f65d6914ccb2c9f2f7b"
   },
   "services": {
     "accounts": {
@@ -1756,6 +1756,48 @@
         "event_type": {
           "type": "string",
           "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ],
           "example": "charge.paid"
         },
         "resource_id": {
@@ -1878,6 +1920,48 @@
         "event_type": {
           "type": "string",
           "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ],
           "example": "charge.paid"
         },
         "event_id": {
@@ -4030,234 +4114,6 @@
         "data"
       ]
     },
-    "PixAvailableWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "pix.available"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "type": "object",
-          "properties": {
-            "object": {
-              "type": "string",
-              "const": "charge"
-            },
-            "id": {
-              "type": "string",
-              "pattern": "^ch_[A-Za-z0-9]+$"
-            },
-            "payment_method": {
-              "type": "string",
-              "enum": [
-                "pix",
-                "boleto",
-                "credit_card",
-                "debit"
-              ]
-            }
-          },
-          "required": [
-            "object",
-            "id"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "PixIssuanceFailedWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "pix.issuance_failed"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "type": "object",
-          "properties": {
-            "object": {
-              "type": "string",
-              "const": "charge"
-            },
-            "id": {
-              "type": "string",
-              "pattern": "^ch_[A-Za-z0-9]+$"
-            },
-            "payment_method": {
-              "type": "string",
-              "enum": [
-                "pix",
-                "boleto",
-                "credit_card",
-                "debit"
-              ]
-            }
-          },
-          "required": [
-            "object",
-            "id"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "BoletoAvailableWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "boleto.available"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "type": "object",
-          "properties": {
-            "object": {
-              "type": "string",
-              "const": "charge"
-            },
-            "id": {
-              "type": "string",
-              "pattern": "^ch_[A-Za-z0-9]+$"
-            },
-            "payment_method": {
-              "type": "string",
-              "enum": [
-                "pix",
-                "boleto",
-                "credit_card",
-                "debit"
-              ]
-            }
-          },
-          "required": [
-            "object",
-            "id"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEvent": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "type": {
-          "type": "string",
-          "const": "boleto.issuance_failed"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "environment": {
-          "type": "string",
-          "enum": [
-            "sandbox",
-            "production"
-          ]
-        },
-        "data": {
-          "type": "object",
-          "properties": {
-            "object": {
-              "type": "string",
-              "const": "charge"
-            },
-            "id": {
-              "type": "string",
-              "pattern": "^ch_[A-Za-z0-9]+$"
-            },
-            "payment_method": {
-              "type": "string",
-              "enum": [
-                "pix",
-                "boleto",
-                "credit_card",
-                "debit"
-              ]
-            }
-          },
-          "required": [
-            "object",
-            "id"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "type",
-        "created_at",
-        "environment",
-        "data"
-      ]
-    },
     "BoletoCompensatedWebhookEvent": {
       "type": "object",
       "properties": {
@@ -5738,8 +5594,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "example": "https://loja.example.com/pagamento/concluido",
           "description": "URL HTTPS do seu site para retorno após a confirmação do pagamento. O redirecionamento não comprova o pagamento; consulte a cobrança para confirmá-lo. Não aceita credenciais no endereço, IP literal, localhost ou domínio Raims. Quando preenchida, gera checkout_url mesmo com send_email false. Se omitida, vazia ou null, o retorno não é definido."
         },
@@ -5748,8 +5616,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "example": "https://loja.example.com/carrinho",
           "description": "URL HTTPS do seu site para o pagador voltar pelo checkout. Voltar não cancela a cobrança, o Pix ou o boleto. Não aceita credenciais no endereço, IP literal, localhost ou domínio Raims. Quando preenchida, gera checkout_url mesmo com send_email false. Se omitida, vazia ou null, o retorno não é definido."
         },
@@ -5811,6 +5691,22 @@
           "example": {
             "pedido": "12345",
             "filial": "matriz"
+          }
+        }
+      },
+      "not": {
+        "required": [
+          "payment_method_types",
+          "payment_method"
+        ],
+        "properties": {
+          "payment_method_types": {
+            "type": "array"
+          },
+          "payment_method": {
+            "not": {
+              "const": 0
+            }
           }
         }
       }
@@ -7793,8 +7689,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente.",
           "example": "https://loja.example.com/pagamento/concluido"
         },
@@ -7803,8 +7711,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente.",
           "example": "https://loja.example.com/carrinho"
         },
@@ -8081,8 +8001,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente. Para removê-la, use clear_success_redirect_url com true, sem informar uma URL preenchida."
         },
         "cancel_redirect_url": {
@@ -8090,8 +8022,20 @@
             "string",
             "null"
           ],
-          "maxLength": 2048,
-          "format": "uri",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+            },
+            {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 2048
+            }
+          ],
           "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente. Para removê-la, use clear_cancel_redirect_url com true, sem informar uma URL preenchida.",
           "example": "https://loja.example.com/carrinho"
         },
@@ -8128,6 +8072,46 @@
           "uniqueItems": true,
           "description": "Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança."
         }
+      },
+      "not": {
+        "anyOf": [
+          {
+            "required": [
+              "success_redirect_url",
+              "clear_success_redirect_url"
+            ],
+            "properties": {
+              "success_redirect_url": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+                }
+              },
+              "clear_success_redirect_url": {
+                "const": true
+              }
+            }
+          },
+          {
+            "required": [
+              "cancel_redirect_url",
+              "clear_cancel_redirect_url"
+            ],
+            "properties": {
+              "cancel_redirect_url": {
+                "type": "string",
+                "not": {
+                  "type": "string",
+                  "pattern": "^[\\u0009\\u000A\\u000B\\u000C\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000\\u2001\\u2002\\u2003\\u2004\\u2005\\u2006\\u2007\\u2008\\u2009\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*$"
+                }
+              },
+              "clear_cancel_redirect_url": {
+                "const": true
+              }
+            }
+          }
+        ]
       }
     },
     "ChargeScenarioRequest": {
@@ -9554,7 +9538,48 @@
         "events": {
           "type": "array",
           "items": {
-            "type": "string"
+            "type": "string",
+            "enum": [
+              "charge.created",
+              "charge.paid",
+              "charge.canceled",
+              "charge.failed",
+              "refund.requested",
+              "refund.completed",
+              "refund.failed",
+              "charge.updated",
+              "charge.expired",
+              "withdrawal.requested",
+              "withdrawal.completed",
+              "withdrawal.failed",
+              "dispute.opened",
+              "dispute.updated",
+              "dispute.closed",
+              "dispute.funds_debited",
+              "balance.hold.created",
+              "balance.hold.released",
+              "statement.created",
+              "ted.received",
+              "pix_refund.received",
+              "charge.payment_instructions_available",
+              "charge.payment_instructions_failed",
+              "boleto.compensated",
+              "payment_link.created",
+              "payment_link.updated",
+              "refund.accepted",
+              "account.restored",
+              "customer.created",
+              "customer.updated",
+              "customer.deleted",
+              "withdrawal.accepted",
+              "charge.fully_refunded",
+              "charge.partially_refunded",
+              "withdrawal.destination_changed",
+              "boleto.overpayment_received",
+              "refund.reconciliation_required",
+              "boleto.partial_settlement_detected",
+              "withdrawal.automatic_settings_changed"
+            ]
           },
           "minItems": 1,
           "x-raims-webhook-event-environments": {
@@ -9707,6 +9732,7 @@
           "example": true
         }
       },
+      "minProperties": 1,
       "description": "Campos do webhook a alterar. Omita os campos que deseja manter."
     },
     "RotateWebhookSecretRequest": {
@@ -9804,12 +9830,9 @@
         "key_type": {
           "type": "string",
           "enum": [
-            "CNPJ",
-            "EVP",
-            "PHONE",
-            "EMAIL"
+            "CNPJ"
           ],
-          "description": "Tipo da chave Pix: CNPJ, chave aleatória (EVP), telefone (PHONE) ou e-mail (EMAIL)."
+          "description": "Tipo da chave Pix elegível. A consulta retorna CNPJ."
         },
         "key_masked": {
           "type": "string",
@@ -9897,7 +9920,7 @@
         },
         "destination_configured": {
           "type": "boolean",
-          "description": "Indica se há destino Pix próprio cadastrado para o saque. No Sandbox, retorna false."
+          "description": "Indica se a chave Pix padrão corresponde ao CNPJ cadastrado da empresa. No Sandbox, retorna false."
         },
         "limits": {
           "anyOf": [
@@ -9951,7 +9974,6 @@
         "net_amount_cents",
         "status",
         "failure_reason",
-        "bank_account",
         "pix_destination",
         "requested_at",
         "completed_at",
@@ -10004,17 +10026,6 @@
             }
           ],
           "description": "Motivo conhecido da falha, ou null quando o saque não está em FAILED. Um motivo indisponível não deve ser interpretado como autorização para repetir o saque."
-        },
-        "bank_account": {
-          "anyOf": [
-            {
-              "$ref": "#/components/schemas/WithdrawalBankAccount"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente."
         },
         "pix_destination": {
           "anyOf": [
@@ -11442,10 +11453,7 @@
         "code": {
           "type": "string",
           "enum": [
-            "INVALID_BANK_ACCOUNT",
-            "BANK_ACCOUNT_UNAVAILABLE",
-            "BANK_UNSUPPORTED",
-            "INVALID_ACCOUNT_TYPE",
+            "INVALID_PIX_DESTINATION",
             "INSUFFICIENT_BALANCE",
             "BLOCKED_BALANCE",
             "BELOW_MINIMUM_WITHDRAWAL",
@@ -11467,35 +11475,6 @@
         }
       }
     },
-    "WithdrawalBankAccount": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "bank_code",
-        "branch",
-        "account_number_masked"
-      ],
-      "properties": {
-        "bank_code": {
-          "type": "string",
-          "description": "Código do banco de destino registrado no saque."
-        },
-        "branch": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Agência registrada no saque, com dígito quando informado, ou null."
-        },
-        "account_number_masked": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Número parcialmente oculto da conta de destino, com dígito quando informado, ou null."
-        }
-      }
-    },
     "WithdrawalPixDestination": {
       "type": "object",
       "additionalProperties": false,
@@ -11509,12 +11488,9 @@
         "key_type": {
           "type": "string",
           "enum": [
-            "CNPJ",
-            "EVP",
-            "PHONE",
-            "EMAIL"
+            "CNPJ"
           ],
-          "description": "Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL."
+          "description": "Tipo da chave usada no saque. O valor é CNPJ."
         },
         "key_masked": {
           "type": "string",
@@ -12186,6 +12162,48 @@
         "event_type": {
           "type": "string",
           "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ],
           "example": "charge.paid",
           "description": "Filtra pelo nome do evento, como charge.paid."
         },
@@ -12245,6 +12263,48 @@
         "event_type": {
           "type": "string",
           "maxLength": 100,
+          "enum": [
+            "charge.created",
+            "charge.updated",
+            "charge.paid",
+            "charge.expired",
+            "charge.canceled",
+            "charge.failed",
+            "refund.requested",
+            "refund.completed",
+            "refund.failed",
+            "webhook.test",
+            "withdrawal.requested",
+            "withdrawal.completed",
+            "withdrawal.failed",
+            "dispute.opened",
+            "dispute.updated",
+            "dispute.closed",
+            "dispute.funds_debited",
+            "balance.hold.created",
+            "balance.hold.released",
+            "statement.created",
+            "ted.received",
+            "pix_refund.received",
+            "boleto.compensated",
+            "payment_link.created",
+            "payment_link.updated",
+            "refund.accepted",
+            "account.restored",
+            "customer.created",
+            "customer.updated",
+            "customer.deleted",
+            "withdrawal.accepted",
+            "charge.fully_refunded",
+            "charge.partially_refunded",
+            "withdrawal.destination_changed",
+            "boleto.overpayment_received",
+            "refund.reconciliation_required",
+            "boleto.partial_settlement_detected",
+            "withdrawal.automatic_settings_changed",
+            "charge.payment_instructions_available",
+            "charge.payment_instructions_failed"
+          ],
           "example": "charge.paid",
           "description": "Filtra pelo código do evento recebido pelo webhook."
         },
@@ -12471,59 +12531,7 @@
         "id"
       ]
     },
-    "BoletoAvailableWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
     "BoletoCompensatedWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "BoletoIssuanceFailedWebhookEventData": {
       "type": "object",
       "properties": {
         "object": {
@@ -13160,58 +13168,6 @@
         "id": {
           "type": "string",
           "pattern": "^pl_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "PixAvailableWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
-        },
-        "payment_method": {
-          "type": "string",
-          "enum": [
-            "pix",
-            "boleto",
-            "credit_card",
-            "debit"
-          ]
-        }
-      },
-      "required": [
-        "object",
-        "id"
-      ]
-    },
-    "PixIssuanceFailedWebhookEventData": {
-      "type": "object",
-      "properties": {
-        "object": {
-          "type": "string",
-          "const": "charge"
-        },
-        "id": {
-          "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$"
         },
         "payment_method": {
           "type": "string",

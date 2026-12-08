@@ -89,21 +89,19 @@ class Generator:
             value = value[part.replace('~1', '/').replace('~0', '~')]
         return dict(value, **{k: v for k, v in schema.items() if k != '$ref'})
 
-    def validate(self, value):
+    def validate(self, value, projection=True):
         if isinstance(value, list):
             for v in value:
-                self.validate(v)
+                self.validate(v, projection)
         elif isinstance(value, dict):
             if '$ref' in value:
                 self.resolve(value)
-            if 'oneOf' in value:
+            if projection and ('oneOf' in value or 'anyOf' in value):
                 self.normalize(value)
             if 'allOf' in value:
                 raise ValueError('Unsupported schema composition')
-            if 'anyOf' in value and (len(value['anyOf']) != 2 or sum(v.get('type') == 'null' for v in value['anyOf']) != 1):
-                raise ValueError('Only nullable anyOf is supported')
-            for v in value.values():
-                self.validate(v)
+            for key, v in value.items():
+                self.validate(v, projection and key != 'not')
 
     def normalize(self, schema):
         schema = dict(schema)
@@ -116,9 +114,18 @@ class Generator:
             # The SDK type is shared by all alternatives. The pinned schema retains the patterns.
             return {'type': 'string'}
         if 'anyOf' in schema:
-            child = next(v for v in schema.pop('anyOf') if v.get('type') != 'null')
-            schema = dict(child, **schema)
-            schema['nullable'] = True
+            branches = schema.pop('anyOf')
+            concrete = [branch for branch in branches if branch.get('type') != 'null']
+            nullable = len(branches) != len(concrete)
+            if len(concrete) == 1 and nullable:
+                schema = dict(self.normalize(concrete[0]), **schema)
+            elif len(concrete) > 1 and all(branch.get('type') == 'string' for branch in concrete):
+                # The individual constraints remain in the embedded validation schema.
+                schema = dict({'type': 'string'}, **schema)
+            else:
+                raise ValueError('Only a nullable concrete schema or alternatives of strings can be represented.')
+            if nullable:
+                schema['nullable'] = True
         return schema
 
     def nullable(self, schema):
