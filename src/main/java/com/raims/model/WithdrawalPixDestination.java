@@ -4,7 +4,7 @@ package com.raims.model;
 /** WithdrawalPixDestination */
 public final class WithdrawalPixDestination extends com.raims.ApiResource {
     public WithdrawalPixDestination(com.google.gson.JsonObject data, com.raims.ApiResponse response) { super(data, response); }
-    /** Tipo da chave usada no saque: CNPJ, EVP (aleatória), PHONE (telefone) ou EMAIL. */
+    /** Tipo da chave usada no saque. O valor é CNPJ. */
     public String getKeyType() { return (data.get("key_type") == null || data.get("key_type").isJsonNull() ? null : data.get("key_type").getAsString()); }
     /** Chave Pix parcialmente oculta. */
     public String getKeyMasked() { return (data.get("key_masked") == null || data.get("key_masked").isJsonNull() ? null : data.get("key_masked").getAsString()); }

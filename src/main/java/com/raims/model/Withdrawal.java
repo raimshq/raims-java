@@ -16,8 +16,6 @@ public final class Withdrawal extends com.raims.ApiResource {
     public String getStatus() { return (data.get("status") == null || data.get("status").isJsonNull() ? null : data.get("status").getAsString()); }
     /** Motivo conhecido da falha, ou null quando o saque não está em FAILED. Um motivo indisponível não deve ser interpretado como autorização para repetir o saque. */
     public com.raims.model.WithdrawalFailureReason getFailureReason() { return (data.get("failure_reason") == null || data.get("failure_reason").isJsonNull() ? null : new com.raims.model.WithdrawalFailureReason(data.get("failure_reason").getAsJsonObject(), getLastResponse())); }
-    /** Conta de destino registrada em um saque bancário, ou null quando não se aplica. O número da conta é apresentado parcialmente. */
-    public com.raims.model.WithdrawalBankAccount getBankAccount() { return (data.get("bank_account") == null || data.get("bank_account").isJsonNull() ? null : new com.raims.model.WithdrawalBankAccount(data.get("bank_account").getAsJsonObject(), getLastResponse())); }
     /** Destino Pix registrado para o saque, ou null quando não há dados disponíveis. A chave é apresentada parcialmente. */
     public com.raims.model.WithdrawalPixDestination getPixDestination() { return (data.get("pix_destination") == null || data.get("pix_destination").isJsonNull() ? null : new com.raims.model.WithdrawalPixDestination(data.get("pix_destination").getAsJsonObject(), getLastResponse())); }
     /** Instante da solicitação, em segundos Unix UTC. */

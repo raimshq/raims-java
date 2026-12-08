@@ -127,6 +127,7 @@ public final class ApiRequestor implements AutoCloseable {
         }
         byte[] body = null;
         if (operation.get("body").getAsBoolean()) {
+            JsonSupport.validateRequest(values, operation.getAsJsonObject("requestSchema"), CONTRACT.getAsJsonObject("schemas"));
             body = values.toString().getBytes(StandardCharsets.UTF_8);
             if (present(operation, "maxBodyBytes") && body.length > operation.get("maxBodyBytes").getAsLong()) {
                 throw new IllegalArgumentException("Request body exceeds the published size limit.");
