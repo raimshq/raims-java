@@ -10,4 +10,6 @@ public final class AccountRestoredWebhookEventData extends com.raims.ApiResource
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** status */
+    public String getStatus() { return (data.get("status") == null || data.get("status").isJsonNull() ? null : data.get("status").getAsString()); }
 }

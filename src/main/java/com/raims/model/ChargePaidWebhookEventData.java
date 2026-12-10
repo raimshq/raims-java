@@ -8,12 +8,34 @@ public final class ChargePaidWebhookEventData extends com.raims.ApiResource {
     public String getObject() { return (data.get("object") == null || data.get("object").isJsonNull() ? null : data.get("object").getAsString()); }
     /** id */
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
-    /** payment_method */
+    /** Meio de pagamento confirmado. Pode ser nulo em simulações Sandbox sem meio definido. */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
     /** statement_id */
     public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
+    /** amount_cents */
+    public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
     /** paid_amount_cents */
     public Long getPaidAmountCents() { return (data.get("paid_amount_cents") == null || data.get("paid_amount_cents").isJsonNull() ? null : data.get("paid_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Tarifa de processamento apurada na primeira liquidação da cobrança, em centavos. Pode ser zero. */
+    public Long getFeeCents() { return (data.get("fee_cents") == null || data.get("fee_cents").isJsonNull() ? null : data.get("fee_cents").getAsBigDecimal().longValueExact()); }
+    /** Valor pago menos a tarifa de processamento apurada, em centavos. */
+    public Long getNetAmountCents() { return (data.get("net_amount_cents") == null || data.get("net_amount_cents").isJsonNull() ? null : data.get("net_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Identificador público do lançamento da tarifa de processamento. */
+    public String getFeeStatementId() { return (data.get("fee_statement_id") == null || data.get("fee_statement_id").isJsonNull() ? null : data.get("fee_statement_id").getAsString()); }
+    /** payment_link_id */
+    public String getPaymentLinkId() { return (data.get("payment_link_id") == null || data.get("payment_link_id").isJsonNull() ? null : data.get("payment_link_id").getAsString()); }
+    /** Identificador bancário do Pix confirmado e vinculado à cobrança em produção. */
+    public String getEndToEndId() { return (data.get("end_to_end_id") == null || data.get("end_to_end_id").isJsonNull() ? null : data.get("end_to_end_id").getAsString()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** due_date */
+    public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
+    /** Identificador público do cliente vinculado à cobrança no momento da confirmação do pagamento. */
+    public String getCustomerId() { return (data.get("customer_id") == null || data.get("customer_id").isJsonNull() ? null : data.get("customer_id").getAsString()); }
+    /** effective_at */
+    public Long getEffectiveAt() { return (data.get("effective_at") == null || data.get("effective_at").isJsonNull() ? null : data.get("effective_at").getAsBigDecimal().longValueExact()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

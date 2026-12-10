@@ -12,8 +12,18 @@ public final class BoletoOverpaymentReceivedWebhookEventData extends com.raims.A
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
     /** statement_id */
     public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
+    /** amount_cents */
+    public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
     /** credit_delta_cents */
     public Long getCreditDeltaCents() { return (data.get("credit_delta_cents") == null || data.get("credit_delta_cents").isJsonNull() ? null : data.get("credit_delta_cents").getAsBigDecimal().longValueExact()); }
+    /** confirmed_amount_cents */
+    public Long getConfirmedAmountCents() { return (data.get("confirmed_amount_cents") == null || data.get("confirmed_amount_cents").isJsonNull() ? null : data.get("confirmed_amount_cents").getAsBigDecimal().longValueExact()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** due_date */
+    public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

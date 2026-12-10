@@ -10,4 +10,10 @@ public final class ChargePaymentInstructionsFailedWebhookEventData extends com.r
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** Identificador público do link vinculado à tentativa de emissão, quando confirmado. */
+    public String getPaymentLinkId() { return (data.get("payment_link_id") == null || data.get("payment_link_id").isJsonNull() ? null : data.get("payment_link_id").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** failure_reason_code */
+    public String getFailureReasonCode() { return (data.get("failure_reason_code") == null || data.get("failure_reason_code").isJsonNull() ? null : data.get("failure_reason_code").getAsString()); }
 }

@@ -16,4 +16,6 @@ public final class RefundRequestedWebhookEventData extends com.raims.ApiResource
     public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Referência de integração da cobrança vinculada quando o evento foi registrado. */
+    public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
 }

@@ -10,4 +10,14 @@ public final class PaymentLinkUpdatedWebhookEventData extends com.raims.ApiResou
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** charge_id */
+    public String getChargeId() { return (data.get("charge_id") == null || data.get("charge_id").isJsonNull() ? null : data.get("charge_id").getAsString()); }
+    /** changed_fields */
+    public java.util.List<String> getChangedFields() { return (data.get("changed_fields") == null || data.get("changed_fields").isJsonNull() ? null : readList(data.get("changed_fields"), item -> (item == null || item.isJsonNull() ? null : item.getAsString()))); }
+    /** is_active */
+    public Boolean getIsActive() { return (data.get("is_active") == null || data.get("is_active").isJsonNull() ? null : data.get("is_active").getAsBoolean()); }
+    /** Meios configurados no link após a edição. Null indica que o link voltou a usar a configuração herdada. */
+    public java.util.List<Long> getPaymentMethodTypes() { return (data.get("payment_method_types") == null || data.get("payment_method_types").isJsonNull() ? null : readList(data.get("payment_method_types"), item -> (item == null || item.isJsonNull() ? null : item.getAsBigDecimal().longValueExact()))); }
+    /** previous_is_active */
+    public Boolean getPreviousIsActive() { return (data.get("previous_is_active") == null || data.get("previous_is_active").isJsonNull() ? null : data.get("previous_is_active").getAsBoolean()); }
 }

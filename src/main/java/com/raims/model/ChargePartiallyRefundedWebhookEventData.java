@@ -10,4 +10,28 @@ public final class ChargePartiallyRefundedWebhookEventData extends com.raims.Api
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** Lançamento do movimento de devolução confirmado que provocou a mudança de estado da cobrança. */
+    public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
+    /** amount_cents */
+    public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Valor em centavos do movimento de devolução que provocou a mudança da cobrança. */
+    public Long getRefundAmountCents() { return (data.get("refund_amount_cents") == null || data.get("refund_amount_cents").isJsonNull() ? null : data.get("refund_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Origem do movimento confirmado, estorno Pix solicitado ou débito de devolução MED. */
+    public String getRefundOrigin() { return (data.get("refund_origin") == null || data.get("refund_origin").isJsonNull() ? null : data.get("refund_origin").getAsString()); }
+    /** Identificador do estorno Pix que provocou a mudança de estado da cobrança. */
+    public String getRefundId() { return (data.get("refund_id") == null || data.get("refund_id").isJsonNull() ? null : data.get("refund_id").getAsString()); }
+    /** Identificador do caso MED cujo débito provocou a mudança de estado da cobrança. */
+    public String getDisputeId() { return (data.get("dispute_id") == null || data.get("dispute_id").isJsonNull() ? null : data.get("dispute_id").getAsString()); }
+    /** refunded_amount_cents */
+    public Long getRefundedAmountCents() { return (data.get("refunded_amount_cents") == null || data.get("refunded_amount_cents").isJsonNull() ? null : data.get("refunded_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** remaining_amount_cents */
+    public Long getRemainingAmountCents() { return (data.get("remaining_amount_cents") == null || data.get("remaining_amount_cents").isJsonNull() ? null : data.get("remaining_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** currency */
+    public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** due_date */
+    public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

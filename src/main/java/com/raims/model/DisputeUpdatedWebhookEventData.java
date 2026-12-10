@@ -12,4 +12,28 @@ public final class DisputeUpdatedWebhookEventData extends com.raims.ApiResource 
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
     /** charge_id */
     public String getChargeId() { return (data.get("charge_id") == null || data.get("charge_id").isJsonNull() ? null : data.get("charge_id").getAsString()); }
+    /** amount_cents */
+    public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
+    /** currency */
+    public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** changed_fields */
+    public java.util.List<String> getChangedFields() { return (data.get("changed_fields") == null || data.get("changed_fields").isJsonNull() ? null : readList(data.get("changed_fields"), item -> (item == null || item.isJsonNull() ? null : item.getAsString()))); }
+    /** Identificador bancário do Pix original validado e vinculado à cobrança contestada em produção. */
+    public String getOriginalEndToEndId() { return (data.get("original_end_to_end_id") == null || data.get("original_end_to_end_id").isJsonNull() ? null : data.get("original_end_to_end_id").getAsString()); }
+    /** status */
+    public String getStatus() { return (data.get("status") == null || data.get("status").isJsonNull() ? null : data.get("status").getAsString()); }
+    /** outcome */
+    public String getOutcome() { return (data.get("outcome") == null || data.get("outcome").isJsonNull() ? null : data.get("outcome").getAsString()); }
+    /** action_due_at */
+    public Long getActionDueAt() { return (data.get("action_due_at") == null || data.get("action_due_at").isJsonNull() ? null : data.get("action_due_at").getAsBigDecimal().longValueExact()); }
+    /** reason_code */
+    public Long getReasonCode() { return (data.get("reason_code") == null || data.get("reason_code").isJsonNull() ? null : data.get("reason_code").getAsBigDecimal().longValueExact()); }
+    /** Prazo registrado para a análise do MED, em segundos Unix UTC. */
+    public Long getAnalysisDeadlineAt() { return (data.get("analysis_deadline_at") == null || data.get("analysis_deadline_at").isJsonNull() ? null : data.get("analysis_deadline_at").getAsBigDecimal().longValueExact()); }
+    /** Prazo registrado para solicitar a devolução no MED, em segundos Unix UTC. */
+    public Long getRefundRequestDeadlineAt() { return (data.get("refund_request_deadline_at") == null || data.get("refund_request_deadline_at").isJsonNull() ? null : data.get("refund_request_deadline_at").getAsBigDecimal().longValueExact()); }
+    /** infraction_result */
+    public String getInfractionResult() { return (data.get("infraction_result") == null || data.get("infraction_result").isJsonNull() ? null : data.get("infraction_result").getAsString()); }
+    /** Motivo público da devolução rejeitada por saldo insuficiente confirmado pelo provedor. */
+    public String getRefundRejectionReasonCode() { return (data.get("refund_rejection_reason_code") == null || data.get("refund_rejection_reason_code").isJsonNull() ? null : data.get("refund_rejection_reason_code").getAsString()); }
 }
