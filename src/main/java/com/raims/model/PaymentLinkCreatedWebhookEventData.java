@@ -10,4 +10,10 @@ public final class PaymentLinkCreatedWebhookEventData extends com.raims.ApiResou
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** charge_id */
+    public String getChargeId() { return (data.get("charge_id") == null || data.get("charge_id").isJsonNull() ? null : data.get("charge_id").getAsString()); }
+    /** is_active */
+    public Boolean getIsActive() { return (data.get("is_active") == null || data.get("is_active").isJsonNull() ? null : data.get("is_active").getAsBoolean()); }
+    /** Meios de pagamento explicitamente configurados para o link no momento da criação. */
+    public java.util.List<Long> getPaymentMethodTypes() { return (data.get("payment_method_types") == null || data.get("payment_method_types").isJsonNull() ? null : readList(data.get("payment_method_types"), item -> (item == null || item.isJsonNull() ? null : item.getAsBigDecimal().longValueExact()))); }
 }

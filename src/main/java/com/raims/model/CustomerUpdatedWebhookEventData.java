@@ -10,4 +10,10 @@ public final class CustomerUpdatedWebhookEventData extends com.raims.ApiResource
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** Indica que a edição retirou a referência de integração antes publicada. */
+    public Boolean getIntegrationReferenceCleared() { return (data.get("integration_reference_cleared") == null || data.get("integration_reference_cleared").isJsonNull() ? null : data.get("integration_reference_cleared").getAsBoolean()); }
+    /** changed_fields */
+    public java.util.List<String> getChangedFields() { return (data.get("changed_fields") == null || data.get("changed_fields").isJsonNull() ? null : readList(data.get("changed_fields"), item -> (item == null || item.isJsonNull() ? null : item.getAsString()))); }
 }

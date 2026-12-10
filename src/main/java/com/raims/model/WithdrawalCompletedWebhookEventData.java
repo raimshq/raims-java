@@ -10,4 +10,28 @@ public final class WithdrawalCompletedWebhookEventData extends com.raims.ApiReso
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** statement_id */
+    public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
+    /** Identificador bancário da transferência Pix do saque concluído em produção. */
+    public String getEndToEndId() { return (data.get("end_to_end_id") == null || data.get("end_to_end_id").isJsonNull() ? null : data.get("end_to_end_id").getAsString()); }
+    /** gross_amount_cents */
+    public Long getGrossAmountCents() { return (data.get("gross_amount_cents") == null || data.get("gross_amount_cents").isJsonNull() ? null : data.get("gross_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** fee_cents */
+    public Long getFeeCents() { return (data.get("fee_cents") == null || data.get("fee_cents").isJsonNull() ? null : data.get("fee_cents").getAsBigDecimal().longValueExact()); }
+    /** net_amount_cents */
+    public Long getNetAmountCents() { return (data.get("net_amount_cents") == null || data.get("net_amount_cents").isJsonNull() ? null : data.get("net_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** currency */
+    public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Identificador público do destino reservado para aquele saque, quando disponível. */
+    public String getDestinationId() { return (data.get("destination_id") == null || data.get("destination_id").isJsonNull() ? null : data.get("destination_id").getAsString()); }
+    /** Indica se o saque foi iniciado pelo agendamento automático da Raims. */
+    public Boolean getAutomatic() { return (data.get("automatic") == null || data.get("automatic").isJsonNull() ? null : data.get("automatic").getAsBoolean()); }
+    /** Instante em que a solicitação original do saque foi registrada, em segundos Unix UTC. */
+    public Long getRequestedAt() { return (data.get("requested_at") == null || data.get("requested_at").isJsonNull() ? null : data.get("requested_at").getAsBigDecimal().longValueExact()); }
+    /** Instante em que a Raims registrou o aceite do saque, em segundos Unix UTC. */
+    public Long getAcceptedAt() { return (data.get("accepted_at") == null || data.get("accepted_at").isJsonNull() ? null : data.get("accepted_at").getAsBigDecimal().longValueExact()); }
+    /** effective_at */
+    public Long getEffectiveAt() { return (data.get("effective_at") == null || data.get("effective_at").isJsonNull() ? null : data.get("effective_at").getAsBigDecimal().longValueExact()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

@@ -16,6 +16,18 @@ public final class RefundCompletedWebhookEventData extends com.raims.ApiResource
     public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
     /** amount_cents */
     public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Identificador bancário da devolução Pix concluída em produção. */
+    public String getRefundEndToEndId() { return (data.get("refund_end_to_end_id") == null || data.get("refund_end_to_end_id").isJsonNull() ? null : data.get("refund_end_to_end_id").getAsString()); }
+    /** Identificador bancário do Pix original vinculado à devolução confirmada. */
+    public String getOriginalEndToEndId() { return (data.get("original_end_to_end_id") == null || data.get("original_end_to_end_id").isJsonNull() ? null : data.get("original_end_to_end_id").getAsString()); }
+    /** refunded_amount_cents */
+    public Long getRefundedAmountCents() { return (data.get("refunded_amount_cents") == null || data.get("refunded_amount_cents").isJsonNull() ? null : data.get("refunded_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** remaining_amount_cents */
+    public Long getRemainingAmountCents() { return (data.get("remaining_amount_cents") == null || data.get("remaining_amount_cents").isJsonNull() ? null : data.get("remaining_amount_cents").getAsBigDecimal().longValueExact()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Referência de integração da cobrança vinculada quando o evento foi registrado. */
+    public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

@@ -8,16 +8,36 @@ public final class StatementCreatedWebhookEventData extends com.raims.ApiResourc
     public String getObject() { return (data.get("object") == null || data.get("object").isJsonNull() ? null : data.get("object").getAsString()); }
     /** id */
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
-    /** payment_method */
+    /** Meio confirmado do crédito de cobrança ou Pix confirmado em um saque, devolução ou MED. */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
     /** amount_cents */
     public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Identificador bancário da devolução Pix confirmada que originou o lançamento em produção. */
+    public String getRefundEndToEndId() { return (data.get("refund_end_to_end_id") == null || data.get("refund_end_to_end_id").isJsonNull() ? null : data.get("refund_end_to_end_id").getAsString()); }
+    /** Identificador bancário do Pix original vinculado à devolução confirmada. */
+    public String getOriginalEndToEndId() { return (data.get("original_end_to_end_id") == null || data.get("original_end_to_end_id").isJsonNull() ? null : data.get("original_end_to_end_id").getAsString()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
     /** statement_type */
     public Long getStatementType() { return (data.get("statement_type") == null || data.get("statement_type").isJsonNull() ? null : data.get("statement_type").getAsBigDecimal().longValueExact()); }
+    /** Origem confirmada do crédito bancário avulso em produção, quando disponível. */
+    public String getCreditOrigin() { return (data.get("credit_origin") == null || data.get("credit_origin").isJsonNull() ? null : data.get("credit_origin").getAsString()); }
     /** reference_type */
     public Long getReferenceType() { return (data.get("reference_type") == null || data.get("reference_type").isJsonNull() ? null : data.get("reference_type").getAsBigDecimal().longValueExact()); }
     /** reference_id */
     public String getReferenceId() { return (data.get("reference_id") == null || data.get("reference_id").isJsonNull() ? null : data.get("reference_id").getAsString()); }
+    /** refund_id */
+    public String getRefundId() { return (data.get("refund_id") == null || data.get("refund_id").isJsonNull() ? null : data.get("refund_id").getAsString()); }
+    /** dispute_id */
+    public String getDisputeId() { return (data.get("dispute_id") == null || data.get("dispute_id").isJsonNull() ? null : data.get("dispute_id").getAsString()); }
+    /** Identificador bancário do recebimento ou saque Pix confirmado em produção. */
+    public String getEndToEndId() { return (data.get("end_to_end_id") == null || data.get("end_to_end_id").isJsonNull() ? null : data.get("end_to_end_id").getAsString()); }
+    /** Identificador do bloqueio original vinculado à liberação ou ao débito MED. */
+    public String getHoldStatementId() { return (data.get("hold_statement_id") == null || data.get("hold_statement_id").isJsonNull() ? null : data.get("hold_statement_id").getAsString()); }
+    /** Redução confirmada do saldo bloqueado pelo débito MED, em centavos. */
+    public Long getBlockedDeltaCents() { return (data.get("blocked_delta_cents") == null || data.get("blocked_delta_cents").isJsonNull() ? null : data.get("blocked_delta_cents").getAsBigDecimal().longValueExact()); }
+    /** Campo histórico. Identificador do débito original da tarifa quando o lançamento registra seu estorno em produção. */
+    public String getOriginalFeeStatementId() { return (data.get("original_fee_statement_id") == null || data.get("original_fee_statement_id").isJsonNull() ? null : data.get("original_fee_statement_id").getAsString()); }
 }

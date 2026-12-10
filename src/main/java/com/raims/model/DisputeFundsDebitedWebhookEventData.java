@@ -14,8 +14,24 @@ public final class DisputeFundsDebitedWebhookEventData extends com.raims.ApiReso
     public String getChargeId() { return (data.get("charge_id") == null || data.get("charge_id").isJsonNull() ? null : data.get("charge_id").getAsString()); }
     /** statement_id */
     public String getStatementId() { return (data.get("statement_id") == null || data.get("statement_id").isJsonNull() ? null : data.get("statement_id").getAsString()); }
+    /** Identificador bancário da devolução Pix que gerou o débito MED em produção. */
+    public String getRefundEndToEndId() { return (data.get("refund_end_to_end_id") == null || data.get("refund_end_to_end_id").isJsonNull() ? null : data.get("refund_end_to_end_id").getAsString()); }
+    /** Identificador bancário do Pix original vinculado à devolução confirmada. */
+    public String getOriginalEndToEndId() { return (data.get("original_end_to_end_id") == null || data.get("original_end_to_end_id").isJsonNull() ? null : data.get("original_end_to_end_id").getAsString()); }
     /** debited_amount_cents */
     public Long getDebitedAmountCents() { return (data.get("debited_amount_cents") == null || data.get("debited_amount_cents").isJsonNull() ? null : data.get("debited_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** refunded_amount_cents */
+    public Long getRefundedAmountCents() { return (data.get("refunded_amount_cents") == null || data.get("refunded_amount_cents").isJsonNull() ? null : data.get("refunded_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** remaining_amount_cents */
+    public Long getRemainingAmountCents() { return (data.get("remaining_amount_cents") == null || data.get("remaining_amount_cents").isJsonNull() ? null : data.get("remaining_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** blocked_delta_cents */
+    public Long getBlockedDeltaCents() { return (data.get("blocked_delta_cents") == null || data.get("blocked_delta_cents").isJsonNull() ? null : data.get("blocked_delta_cents").getAsBigDecimal().longValueExact()); }
     /** currency */
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Referência de integração da cobrança vinculada no momento da devolução. */
+    public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
+    /** Identificador do lançamento do bloqueio original, quando o vínculo estiver comprovado. */
+    public String getHoldStatementId() { return (data.get("hold_statement_id") == null || data.get("hold_statement_id").isJsonNull() ? null : data.get("hold_statement_id").getAsString()); }
+    /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
+    public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

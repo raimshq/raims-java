@@ -10,4 +10,14 @@ public final class WithdrawalAutomaticSettingsChangedWebhookEventData extends co
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** changed_fields */
+    public java.util.List<String> getChangedFields() { return (data.get("changed_fields") == null || data.get("changed_fields").isJsonNull() ? null : readList(data.get("changed_fields"), item -> (item == null || item.isJsonNull() ? null : item.getAsString()))); }
+    /** enabled */
+    public Boolean getEnabled() { return (data.get("enabled") == null || data.get("enabled").isJsonNull() ? null : data.get("enabled").getAsBoolean()); }
+    /** Motivo confirmado da desativação do saque automático por mudança no destino Pix padrão. */
+    public String getChangeReason() { return (data.get("change_reason") == null || data.get("change_reason").isJsonNull() ? null : data.get("change_reason").getAsString()); }
+    /** Novo saldo mínimo para tentar o saque, em centavos, quando esse valor muda. */
+    public Long getMinimumAmountCents() { return (data.get("minimum_amount_cents") == null || data.get("minimum_amount_cents").isJsonNull() ? null : data.get("minimum_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Novo horário diário no formato HH:mm, pelo fuso de São Paulo, quando esse horário muda. */
+    public String getTime() { return (data.get("time") == null || data.get("time").isJsonNull() ? null : data.get("time").getAsString()); }
 }

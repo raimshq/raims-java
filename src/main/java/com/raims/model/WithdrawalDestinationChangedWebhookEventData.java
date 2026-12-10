@@ -10,4 +10,10 @@ public final class WithdrawalDestinationChangedWebhookEventData extends com.raim
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** destination_id */
+    public String getDestinationId() { return (data.get("destination_id") == null || data.get("destination_id").isJsonNull() ? null : data.get("destination_id").getAsString()); }
+    /** previous_destination_id */
+    public String getPreviousDestinationId() { return (data.get("previous_destination_id") == null || data.get("previous_destination_id").isJsonNull() ? null : data.get("previous_destination_id").getAsString()); }
+    /** Motivo confirmado da mudança do destino padrão de saque. */
+    public String getChangeReason() { return (data.get("change_reason") == null || data.get("change_reason").isJsonNull() ? null : data.get("change_reason").getAsString()); }
 }

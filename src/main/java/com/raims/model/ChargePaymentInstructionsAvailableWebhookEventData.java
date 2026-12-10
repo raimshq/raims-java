@@ -10,4 +10,16 @@ public final class ChargePaymentInstructionsAvailableWebhookEventData extends co
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** amount_cents */
+    public Long getAmountCents() { return (data.get("amount_cents") == null || data.get("amount_cents").isJsonNull() ? null : data.get("amount_cents").getAsBigDecimal().longValueExact()); }
+    /** Identificador público do link vinculado à tentativa de emissão, quando confirmado. */
+    public String getPaymentLinkId() { return (data.get("payment_link_id") == null || data.get("payment_link_id").isJsonNull() ? null : data.get("payment_link_id").getAsString()); }
+    /** currency */
+    public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** integration_reference */
+    public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** due_date */
+    public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
+    /** Vencimento do Pix emitido, em segundos Unix UTC. */
+    public Long getPixExpiresAt() { return (data.get("pix_expires_at") == null || data.get("pix_expires_at").isJsonNull() ? null : data.get("pix_expires_at").getAsBigDecimal().longValueExact()); }
 }

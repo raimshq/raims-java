@@ -10,4 +10,16 @@ public final class WithdrawalRequestedWebhookEventData extends com.raims.ApiReso
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
     /** payment_method */
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
+    /** gross_amount_cents */
+    public Long getGrossAmountCents() { return (data.get("gross_amount_cents") == null || data.get("gross_amount_cents").isJsonNull() ? null : data.get("gross_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** fee_cents */
+    public Long getFeeCents() { return (data.get("fee_cents") == null || data.get("fee_cents").isJsonNull() ? null : data.get("fee_cents").getAsBigDecimal().longValueExact()); }
+    /** net_amount_cents */
+    public Long getNetAmountCents() { return (data.get("net_amount_cents") == null || data.get("net_amount_cents").isJsonNull() ? null : data.get("net_amount_cents").getAsBigDecimal().longValueExact()); }
+    /** currency */
+    public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
+    /** Identificador público do destino reservado para aquele saque, quando disponível. */
+    public String getDestinationId() { return (data.get("destination_id") == null || data.get("destination_id").isJsonNull() ? null : data.get("destination_id").getAsString()); }
+    /** Indica se o saque foi iniciado pelo agendamento automático da Raims. */
+    public Boolean getAutomatic() { return (data.get("automatic") == null || data.get("automatic").isJsonNull() ? null : data.get("automatic").getAsBoolean()); }
 }
