@@ -14,7 +14,7 @@ public final class WebhookCreated extends com.raims.ApiResource {
     public java.util.List<String> getEvents() { return (data.get("events") == null || data.get("events").isJsonNull() ? null : readList(data.get("events"), item -> (item == null || item.isJsonNull() ? null : item.getAsString()))); }
     /** Indica se o webhook está ativo para receber eventos. */
     public Boolean getIsActive() { return (data.get("is_active") == null || data.get("is_active").isJsonNull() ? null : data.get("is_active").getAsBoolean()); }
-    /** Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo. */
+    /** Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo. */
     public String getDisabledReason() { return (data.get("disabled_reason") == null || data.get("disabled_reason").isJsonNull() ? null : data.get("disabled_reason").getAsString()); }
     /** Instante da desativação, em segundos Unix UTC, ou null quando o webhook está ativo ou essa data não foi registrada. */
     public Long getDisabledAt() { return (data.get("disabled_at") == null || data.get("disabled_at").isJsonNull() ? null : data.get("disabled_at").getAsBigDecimal().longValueExact()); }

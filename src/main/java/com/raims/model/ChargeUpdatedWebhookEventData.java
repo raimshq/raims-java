@@ -12,8 +12,12 @@ public final class ChargeUpdatedWebhookEventData extends com.raims.ApiResource {
     public String getPaymentMethod() { return (data.get("payment_method") == null || data.get("payment_method").isJsonNull() ? null : data.get("payment_method").getAsString()); }
     /** integration_reference */
     public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** Referência do pedido informada em metadata.webhook_order_reference. */
+    public String getOrderReference() { return (data.get("order_reference") == null || data.get("order_reference").isJsonNull() ? null : data.get("order_reference").getAsString()); }
     /** Indica que a edição retirou a referência de integração antes publicada. */
     public Boolean getIntegrationReferenceCleared() { return (data.get("integration_reference_cleared") == null || data.get("integration_reference_cleared").isJsonNull() ? null : data.get("integration_reference_cleared").getAsBoolean()); }
+    /** Indica que a edição retirou a referência do pedido antes publicada. */
+    public Boolean getOrderReferenceCleared() { return (data.get("order_reference_cleared") == null || data.get("order_reference_cleared").isJsonNull() ? null : data.get("order_reference_cleared").getAsBoolean()); }
     /** due_date */
     public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
     /** changed_fields */

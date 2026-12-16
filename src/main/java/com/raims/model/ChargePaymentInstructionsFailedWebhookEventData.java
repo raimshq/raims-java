@@ -14,6 +14,8 @@ public final class ChargePaymentInstructionsFailedWebhookEventData extends com.r
     public String getPaymentLinkId() { return (data.get("payment_link_id") == null || data.get("payment_link_id").isJsonNull() ? null : data.get("payment_link_id").getAsString()); }
     /** integration_reference */
     public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** Referência do pedido informada em metadata.webhook_order_reference. */
+    public String getOrderReference() { return (data.get("order_reference") == null || data.get("order_reference").isJsonNull() ? null : data.get("order_reference").getAsString()); }
     /** failure_reason_code */
     public String getFailureReasonCode() { return (data.get("failure_reason_code") == null || data.get("failure_reason_code").isJsonNull() ? null : data.get("failure_reason_code").getAsString()); }
 }
