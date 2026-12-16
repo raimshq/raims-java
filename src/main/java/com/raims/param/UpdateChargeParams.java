@@ -17,7 +17,7 @@ public final class UpdateChargeParams extends com.raims.ApiParams {
         /** Referência do pedido ou da cobrança no seu sistema. Omita para manter o valor atual; envie null ou texto vazio para removê-lo. Pode ser repetida em outras cobranças e é independente da referência do cliente. */
         public Builder setExternalReference(String value) { values.add("external_reference", com.raims.ApiParams.value(value)); return this; }
         public Builder setExternalReferenceNull() { values.add("external_reference", com.google.gson.JsonNull.INSTANCE); return this; }
-        /** Dados de integração associados ao recurso. Informe pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados; null remove todos os pares, e null em uma chave remove somente essa chave. Texto vazio é um valor válido. */
+        /** Dados de integração da cobrança. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados. Envie null no mapa para remover todos os pares ou null em uma chave para remover só essa chave. A chave webhook_order_reference segue um formato próprio. */
         public Builder setMetadata(java.util.Map<String, String> value) { values.add("metadata", com.raims.ApiParams.value(value)); return this; }
         public Builder setMetadataNull() { values.add("metadata", com.google.gson.JsonNull.INSTANCE); return this; }
         public UpdateChargeParams build() { return new UpdateChargeParams(values); }

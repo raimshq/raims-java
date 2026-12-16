@@ -38,7 +38,7 @@ public final class CreateChargeParams extends com.raims.ApiParams {
         /** Referência do pedido ou da cobrança no seu sistema. Null, vazio ou somente espaços deixam sem referência. Pode ser repetida e não evita cobranças duplicadas. É diferente da referência do cadastro do cliente. */
         public Builder setExternalReference(String value) { values.add("external_reference", com.raims.ApiParams.value(value)); return this; }
         public Builder setExternalReferenceNull() { values.add("external_reference", com.google.gson.JsonNull.INSTANCE); return this; }
-        /** Dados de integração associados à cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir, enviar null ou {} cria a cobrança sem esses dados; pares com valor null não são incluídos. Texto vazio é um valor válido. */
+        /** Dados de integração da cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar null ou {} cria a cobrança sem esses dados. Pares com valor null são omitidos. A chave webhook_order_reference segue um formato próprio. */
         public Builder setMetadata(java.util.Map<String, String> value) { values.add("metadata", com.raims.ApiParams.value(value)); return this; }
         public Builder setMetadataNull() { values.add("metadata", com.google.gson.JsonNull.INSTANCE); return this; }
         public CreateChargeParams build() { return new CreateChargeParams(values); }

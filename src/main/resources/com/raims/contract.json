@@ -1,7 +1,7 @@
 {
   "source": {
-    "revision": "2baeeae3fbd0d19bf10afa008ae7c050b5647bcb",
-    "sha256": "159a93fb2611e79e948afceee261e03b282e1e5007df471e158648061a9cfb8a"
+    "revision": "624ea75ad77456ee88aa13d1ea0794574d359055",
+    "sha256": "67a0687f7f69f9908a87ce8c652cd597a10eab676429bd2b1eab1f8ac4ebb476"
   },
   "services": {
     "accounts": {
@@ -1716,7 +1716,7 @@
           "type": "string",
           "pattern": "^whk_[A-Za-z0-9]+$",
           "maxLength": 26,
-          "example": "whk_1AbXiWSrsCBoaTg47OcMzC"
+          "example": "whk_ACqjPvCD3zP28ZlveXuTA"
         }
       },
       "query": {},
@@ -1803,7 +1803,7 @@
         "resource_id": {
           "type": "string",
           "maxLength": 128,
-          "example": "ch_3AbHiWSrsZBoaTg47OcMzC"
+          "example": "ch_2esdOhHw8BFarL6TfOwh6"
         },
         "created_gte": {
           "type": "integer",
@@ -1817,7 +1817,7 @@
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1791936000
+          "example": 1792153800
         }
       },
       "body": false,
@@ -1844,7 +1844,7 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         }
       },
       "query": {},
@@ -1872,7 +1872,7 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "example": "01113f18-d275-8b6f-ab82-70b8860938da"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         }
       },
       "query": {},
@@ -1968,7 +1968,7 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         },
         "status": {
           "type": "string",
@@ -1987,14 +1987,14 @@
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1792281600
+          "example": 1792067400
         },
         "created_lte": {
           "type": "integer",
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1792368000
+          "example": 1792153800
         }
       },
       "body": false,
@@ -2777,6 +2777,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -2875,10 +2882,22 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "integration_reference_cleared": {
               "type": "boolean",
               "const": true,
               "description": "Indica que a edição retirou a referência de integração antes publicada."
+            },
+            "order_reference_cleared": {
+              "type": "boolean",
+              "const": true,
+              "description": "Indica que a edição retirou a referência do pedido antes publicada."
             },
             "due_date": {
               "type": "integer",
@@ -2910,7 +2929,17 @@
               "integration_reference",
               "integration_reference_cleared"
             ]
-          }
+          },
+          "allOf": [
+            {
+              "not": {
+                "required": [
+                  "order_reference",
+                  "order_reference_cleared"
+                ]
+              }
+            }
+          ]
         }
       },
       "required": [
@@ -3017,6 +3046,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -3250,6 +3286,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -3334,6 +3377,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -3431,6 +3481,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -3524,6 +3581,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
+            },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
             }
           },
           "required": [
@@ -3541,6 +3605,9 @@
               "amount_cents"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ]
           }
@@ -3641,6 +3708,13 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
             },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+            },
             "financial_at": {
               "type": "integer",
               "format": "int64",
@@ -3693,6 +3767,9 @@
               "charge_id"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ],
             "financial_at": [
@@ -3792,6 +3869,13 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
             },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+            },
             "failure_reason_code": {
               "type": "string",
               "enum": [
@@ -3818,6 +3902,9 @@
               "amount_cents"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ]
           }
@@ -4842,6 +4929,13 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada no momento da devolução."
             },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+            },
             "hold_statement_id": {
               "type": "string",
               "pattern": "^st_[A-Za-z0-9]+$",
@@ -4902,6 +4996,9 @@
               "debited_amount_cents"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ],
             "hold_statement_id": [
@@ -5914,6 +6011,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -6224,6 +6328,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
+            },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
             }
           },
           "required": [
@@ -6241,6 +6352,9 @@
               "amount_cents"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ]
           }
@@ -6738,6 +6852,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -6950,6 +7071,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -7189,6 +7317,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -7294,6 +7429,13 @@
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
               "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
             },
+            "charge_order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+            },
             "dispatched_at": {
               "type": "integer",
               "format": "int64",
@@ -7317,6 +7459,9 @@
               "amount_cents"
             ],
             "charge_integration_reference": [
+              "charge_id"
+            ],
+            "charge_order_reference": [
               "charge_id"
             ]
           }
@@ -7399,6 +7544,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "due_date": {
               "type": "integer",
@@ -7621,6 +7773,13 @@
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
             },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
+            },
             "due_date": {
               "type": "integer",
               "format": "int64",
@@ -7728,6 +7887,13 @@
               "type": "string",
               "format": "uuid",
               "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "order_reference": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Referência do pedido informada em metadata.webhook_order_reference."
             },
             "failure_reason_code": {
               "type": "string",
@@ -7983,9 +8149,22 @@
             "pattern": "^[A-Za-z0-9_.-]+$"
           },
           "x-raims-max-utf8-bytes": 8192,
-          "description": "Dados de integração associados ao recurso. Informe pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados; null remove todos os pares, e null em uma chave remove somente essa chave. Texto vazio é um valor válido.",
+          "properties": {
+            "webhook_order_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "description": "Referência do pedido enviada nos webhooks da cobrança. Use um código sem dados pessoais.",
+              "example": "PED-12345"
+            }
+          },
+          "description": "Dados de integração da cobrança. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar {} preserva os dados. Envie null no mapa para remover todos os pares ou null em uma chave para remover só essa chave. A chave webhook_order_reference segue um formato próprio.",
           "example": {
-            "pedido": "12345",
+            "webhook_order_reference": "PED-12345",
             "filial": "matriz"
           }
         }
@@ -8255,9 +8434,22 @@
             "pattern": "^[A-Za-z0-9_.-]+$"
           },
           "x-raims-max-utf8-bytes": 8192,
-          "description": "Dados de integração associados à cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir, enviar null ou {} cria a cobrança sem esses dados; pares com valor null não são incluídos. Texto vazio é um valor válido.",
+          "properties": {
+            "webhook_order_reference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+              "description": "Referência do pedido enviada nos webhooks da cobrança. Use um código sem dados pessoais.",
+              "example": "PED-12345"
+            }
+          },
+          "description": "Dados de integração da cobrança, em pares de chave e texto. Chaves diferenciam maiúsculas de minúsculas. Omitir ou enviar null ou {} cria a cobrança sem esses dados. Pares com valor null são omitidos. A chave webhook_order_reference segue um formato próprio.",
           "example": {
-            "pedido": "12345",
+            "webhook_order_reference": "PED-12345",
             "filial": "matriz"
           }
         }
@@ -8422,6 +8614,19 @@
         }
       },
       "additionalProperties": false
+    },
+    "ForbiddenErrorResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "error"
+      ],
+      "properties": {
+        "error": {
+          "$ref": "#/components/schemas/ForbiddenError",
+          "description": "Código e explicação do erro retornado pela API."
+        }
+      }
     },
     "CreateCustomerRequest": {
       "type": "object",
@@ -11112,7 +11317,7 @@
           "type": "string",
           "format": "uuid",
           "description": "Identificador do evento no conteúdo enviado. Reenvios preservam este valor.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         },
         "event_type": {
           "type": "string",
@@ -11137,7 +11342,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante de criação desta entrega, em segundos Unix UTC. O prazo de 30 dias de consulta do histórico começa nessa data.",
-          "example": 1792281600
+          "example": 1792067400
         },
         "event_created_at": {
           "type": "integer",
@@ -11145,7 +11350,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante do evento original, em segundos Unix UTC.",
-          "example": 1792281600
+          "example": 1792067400
         },
         "deadline_at": {
           "type": "integer",
@@ -11153,7 +11358,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Fim do prazo de tentativas desta entrega, em segundos Unix UTC.",
-          "example": 1792296000
+          "example": 1792081800
         },
         "next_attempt_at": {
           "type": [
@@ -11171,7 +11376,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante da última atualização do acompanhamento, em segundos Unix UTC.",
-          "example": 1792281601
+          "example": 1792067401
         }
       },
       "description": "Acompanhamento da entrega de um evento a um destino."
@@ -11224,7 +11429,7 @@
             "null"
           ],
           "description": "Corpo preparado para esta tentativa, ou null quando não está disponível no histórico.",
-          "example": "{\"id\":\"d36ffb51-e0c6-8a8f-904d-e426cc0b76bb\",\"type\":\"charge.paid\",\"environment\":\"sandbox\",\"created_at\":\"2026-10-18T00:00:00.000Z\",\"data\":{\"object\":\"charge\",\"id\":\"ch_3AbHiWSrsZBoaTg47OcMzC\"}}"
+          "example": "{\"id\":\"608bdfab-f0e2-84a4-8554-028dcb9b2e4b\",\"type\":\"charge.paid\",\"created_at\":\"2026-10-15T12:30:00.000Z\",\"environment\":\"sandbox\",\"data\":{\"object\":\"charge\",\"id\":\"ch_2esdOhHw8BFarL6TfOwh6\",\"payment_method\":\"pix\",\"paid_amount_cents\":10000,\"currency\":\"BRL\",\"statement_id\":\"st_2esdOhHw8BFarL6TfOwh6\",\"financial_at\":1792067400,\"order_reference\":\"PED-12345\"}}"
         },
         "response_body": {
           "type": [
@@ -11259,7 +11464,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante de conclusão da tentativa, em segundos Unix UTC.",
-          "example": 1792281601
+          "example": 1792067401
         },
         "status_code": {
           "type": [
@@ -11339,7 +11544,7 @@
           "type": "string",
           "format": "uuid",
           "description": "Identificador original preservado no conteúdo enviado.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         }
       },
       "description": "Pedido de reenvio aceito."
@@ -11398,14 +11603,14 @@
           "type": "string",
           "contentMediaType": "application/json",
           "description": "Conteúdo JSON original do evento, retornado como texto. O reenvio preserva esse conteúdo.",
-          "example": "{\"id\":\"d36ffb51-e0c6-8a8f-904d-e426cc0b76bb\",\"type\":\"charge.paid\",\"created_at\":\"2026-10-13T08:00:00.000Z\",\"environment\":\"sandbox\",\"data\":{\"object\":\"charge\",\"id\":\"ch_3AbHiWSrsZBoaTg47OcMzC\"}}"
+          "example": "{\"id\":\"608bdfab-f0e2-84a4-8554-028dcb9b2e4b\",\"type\":\"charge.paid\",\"created_at\":\"2026-10-15T12:30:00.000Z\",\"environment\":\"sandbox\",\"data\":{\"object\":\"charge\",\"id\":\"ch_2esdOhHw8BFarL6TfOwh6\",\"payment_method\":\"pix\",\"paid_amount_cents\":10000,\"currency\":\"BRL\",\"statement_id\":\"st_2esdOhHw8BFarL6TfOwh6\",\"financial_at\":1792067400,\"order_reference\":\"PED-12345\"}}"
         },
         "id": {
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "description": "Identificador do evento. É preservado nos reenvios.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         },
         "event_type": {
           "type": "string",
@@ -11418,7 +11623,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante em que o evento foi criado, em segundos Unix UTC.",
-          "example": 1791878400
+          "example": 1792067400
         },
         "resource_type": {
           "type": "string",
@@ -11428,7 +11633,7 @@
         "resource_id": {
           "type": "string",
           "description": "Identificador público do recurso relacionado ao evento.",
-          "example": "ch_3AbHiWSrsZBoaTg47OcMzC"
+          "example": "ch_2esdOhHw8BFarL6TfOwh6"
         }
       }
     },
@@ -11905,7 +12110,7 @@
             "manual",
             "continuous_failure"
           ],
-          "description": "Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo."
+          "description": "Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo."
         },
         "disabled_at": {
           "type": [
@@ -12028,7 +12233,7 @@
             "manual",
             "continuous_failure"
           ],
-          "description": "Motivo da desativação: manual para uma ação do cliente; continuous_failure pode aparecer em cadastros desativados anteriormente por falhas. Retorna null quando o webhook está ativo."
+          "description": "Motivo da desativação do webhook. `manual` indica uma ação do cliente. `continuous_failure` indica que a Raims desativou o webhook automaticamente após falhas contínuas de entrega. O valor é `null` quando o webhook está ativo."
         },
         "disabled_at": {
           "type": [
@@ -12365,14 +12570,14 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "description": "Identificador do evento técnico solicitado.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "78afe57a-c3a8-8813-8f24-198a7ffe6427"
         },
         "delivery_id": {
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "description": "Identificador da entrega para acompanhar o resultado.",
-          "example": "46be4604-31fc-876a-bbb7-69e204ff9c14"
+          "example": "fa097899-33e9-48f4-ab82-1fd5438d69af"
         }
       },
       "description": "Pedido de teste aceito para um único destino."
@@ -13043,6 +13248,39 @@
         }
       }
     },
+    "ForbiddenError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "missing_permissions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Códigos das permissões que faltam na chave de API para usar o endpoint. Confira quais permissões conceder em Integração / Chaves de API no Dashboard."
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "description": "Código estável do erro."
+        },
+        "message": {
+          "type": "string",
+          "description": "Explicação do erro em inglês. Em validações, resume a categoria; os detalhes identificam as correções. Use os códigos para tratar a resposta."
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/FieldError"
+          },
+          "description": "Falhas em campos recebidos ou referências enviadas no corpo, com campo, código e explicação. Omitido em erros gerais e quando não há correção de campo a indicar."
+        }
+      }
+    },
     "CustomerListPage": {
       "type": "object",
       "additionalProperties": false,
@@ -13595,7 +13833,7 @@
           ],
           "format": "uuid",
           "description": "Identificador do evento original preservado no reenvio, ou null quando o item foi recusado.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         },
         "error": {
           "anyOf": [
@@ -13698,7 +13936,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante de conclusão da tentativa, em segundos Unix UTC.",
-          "example": 1792281601
+          "example": 1792067401
         },
         "status_code": {
           "type": [
@@ -13776,7 +14014,7 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
           "description": "Identificador do evento. É preservado nos reenvios.",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb"
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b"
         },
         "event_type": {
           "type": "string",
@@ -13789,7 +14027,7 @@
           "minimum": 0,
           "maximum": 253402300799,
           "description": "Instante em que o evento foi criado, em segundos Unix UTC.",
-          "example": 1791878400
+          "example": 1792067400
         },
         "resource_type": {
           "type": "string",
@@ -13799,7 +14037,7 @@
         "resource_id": {
           "type": "string",
           "description": "Identificador público do recurso relacionado ao evento.",
-          "example": "ch_3AbHiWSrsZBoaTg47OcMzC"
+          "example": "ch_2esdOhHw8BFarL6TfOwh6"
         }
       }
     },
@@ -14778,7 +15016,7 @@
         "resource_id": {
           "type": "string",
           "maxLength": 128,
-          "example": "ch_3AbHiWSrsZBoaTg47OcMzC",
+          "example": "ch_2esdOhHw8BFarL6TfOwh6",
           "description": "Filtra pelo identificador público em data.id no corpo do evento."
         },
         "created_gte": {
@@ -14794,7 +15032,7 @@
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1791936000,
+          "example": 1792153800,
           "description": "Filtra eventos criados até este instante, inclusive, em segundos Unix UTC. Se informar created_gte, este valor deve ser maior ou igual a ele."
         }
       },
@@ -14880,7 +15118,7 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$",
-          "example": "d36ffb51-e0c6-8a8f-904d-e426cc0b76bb",
+          "example": "608bdfab-f0e2-84a4-8554-028dcb9b2e4b",
           "description": "Filtra as entregas de um evento pelo seu identificador. Inclui as entregas originais e os reenvios desse evento. Mantenha o valor ao navegar por cursor."
         },
         "status": {
@@ -14901,7 +15139,7 @@
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1792281600,
+          "example": 1792067400,
           "description": "Inclui entregas criadas a partir deste instante, em segundos Unix UTC. O filtro considera a criação da entrega, não a data do evento original."
         },
         "created_lte": {
@@ -14909,7 +15147,7 @@
           "format": "int64",
           "minimum": 0,
           "maximum": 253402300799,
-          "example": 1792368000,
+          "example": 1792153800,
           "description": "Inclui entregas criadas até este instante, em segundos Unix UTC. O filtro considera a criação da entrega, não o horário da última tentativa."
         }
       },
@@ -15240,6 +15478,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -15321,6 +15566,13 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
         },
         "due_date": {
           "type": "integer",
@@ -15411,6 +15663,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -15482,6 +15741,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -15551,6 +15817,13 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
         },
         "due_date": {
           "type": "integer",
@@ -15628,6 +15901,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -15681,6 +15961,13 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
         },
         "due_date": {
           "type": "integer",
@@ -15789,6 +16076,13 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
         },
         "due_date": {
           "type": "integer",
@@ -15938,6 +16232,13 @@
           "type": "string",
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
         },
         "due_date": {
           "type": "integer",
@@ -16119,6 +16420,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -16224,6 +16532,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "due_date": {
           "type": "integer",
           "format": "int64",
@@ -16301,6 +16616,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "failure_reason_code": {
           "type": "string",
           "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
@@ -16337,10 +16659,22 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
         },
+        "order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido informada em metadata.webhook_order_reference."
+        },
         "integration_reference_cleared": {
           "type": "boolean",
           "const": true,
           "description": "Indica que a edição retirou a referência de integração antes publicada."
+        },
+        "order_reference_cleared": {
+          "type": "boolean",
+          "const": true,
+          "description": "Indica que a edição retirou a referência do pedido antes publicada."
         },
         "due_date": {
           "type": "integer",
@@ -16372,7 +16706,17 @@
           "integration_reference",
           "integration_reference_cleared"
         ]
-      }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "order_reference",
+              "order_reference_cleared"
+            ]
+          }
+        }
+      ]
     },
     "CustomerCreatedWebhookEventData": {
       "type": "object",
@@ -16693,6 +17037,13 @@
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada no momento da devolução."
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+        },
         "hold_statement_id": {
           "type": "string",
           "pattern": "^st_[A-Za-z0-9]+$",
@@ -16753,6 +17104,9 @@
           "debited_amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ],
         "hold_statement_id": [
@@ -17299,6 +17653,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
+        },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
         }
       },
       "required": [
@@ -17316,6 +17677,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -17385,6 +17749,13 @@
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+        },
         "financial_at": {
           "type": "integer",
           "format": "int64",
@@ -17439,6 +17810,9 @@
         "charge_integration_reference": [
           "charge_id"
         ],
+        "charge_order_reference": [
+          "charge_id"
+        ],
         "financial_at": [
           "statement_id"
         ],
@@ -17486,6 +17860,13 @@
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+        },
         "failure_reason_code": {
           "type": "string",
           "enum": [
@@ -17512,6 +17893,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -17555,6 +17939,13 @@
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
         },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
+        },
         "dispatched_at": {
           "type": "integer",
           "format": "int64",
@@ -17578,6 +17969,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }
@@ -17620,6 +18014,13 @@
           "format": "uuid",
           "pattern": "^(?!00000000-0000-0000-0000-000000000000$)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
           "description": "Referência de integração da cobrança vinculada quando o evento foi registrado."
+        },
+        "charge_order_reference": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,119}$",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Referência do pedido da cobrança vinculada quando o evento foi registrado."
         }
       },
       "required": [
@@ -17637,6 +18038,9 @@
           "amount_cents"
         ],
         "charge_integration_reference": [
+          "charge_id"
+        ],
+        "charge_order_reference": [
           "charge_id"
         ]
       }

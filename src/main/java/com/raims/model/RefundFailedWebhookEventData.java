@@ -18,6 +18,8 @@ public final class RefundFailedWebhookEventData extends com.raims.ApiResource {
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
     /** Referência de integração da cobrança vinculada quando o evento foi registrado. */
     public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
+    /** Referência do pedido da cobrança vinculada quando o evento foi registrado. */
+    public String getChargeOrderReference() { return (data.get("charge_order_reference") == null || data.get("charge_order_reference").isJsonNull() ? null : data.get("charge_order_reference").getAsString()); }
     /** failure_reason_code */
     public String getFailureReasonCode() { return (data.get("failure_reason_code") == null || data.get("failure_reason_code").isJsonNull() ? null : data.get("failure_reason_code").getAsString()); }
 }

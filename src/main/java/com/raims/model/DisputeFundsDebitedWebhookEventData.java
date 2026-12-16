@@ -30,6 +30,8 @@ public final class DisputeFundsDebitedWebhookEventData extends com.raims.ApiReso
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
     /** Referência de integração da cobrança vinculada no momento da devolução. */
     public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
+    /** Referência do pedido da cobrança vinculada quando o evento foi registrado. */
+    public String getChargeOrderReference() { return (data.get("charge_order_reference") == null || data.get("charge_order_reference").isJsonNull() ? null : data.get("charge_order_reference").getAsString()); }
     /** Identificador do lançamento do bloqueio original, quando o vínculo estiver comprovado. */
     public String getHoldStatementId() { return (data.get("hold_statement_id") == null || data.get("hold_statement_id").isJsonNull() ? null : data.get("hold_statement_id").getAsString()); }
     /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */

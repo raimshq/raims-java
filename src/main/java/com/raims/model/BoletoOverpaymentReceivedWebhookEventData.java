@@ -22,6 +22,8 @@ public final class BoletoOverpaymentReceivedWebhookEventData extends com.raims.A
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
     /** integration_reference */
     public String getIntegrationReference() { return (data.get("integration_reference") == null || data.get("integration_reference").isJsonNull() ? null : data.get("integration_reference").getAsString()); }
+    /** Referência do pedido informada em metadata.webhook_order_reference. */
+    public String getOrderReference() { return (data.get("order_reference") == null || data.get("order_reference").isJsonNull() ? null : data.get("order_reference").getAsString()); }
     /** due_date */
     public Long getDueDate() { return (data.get("due_date") == null || data.get("due_date").isJsonNull() ? null : data.get("due_date").getAsBigDecimal().longValueExact()); }
     /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */

@@ -28,6 +28,8 @@ public final class RefundCompletedWebhookEventData extends com.raims.ApiResource
     public String getCurrency() { return (data.get("currency") == null || data.get("currency").isJsonNull() ? null : data.get("currency").getAsString()); }
     /** Referência de integração da cobrança vinculada quando o evento foi registrado. */
     public String getChargeIntegrationReference() { return (data.get("charge_integration_reference") == null || data.get("charge_integration_reference").isJsonNull() ? null : data.get("charge_integration_reference").getAsString()); }
+    /** Referência do pedido da cobrança vinculada quando o evento foi registrado. */
+    public String getChargeOrderReference() { return (data.get("charge_order_reference") == null || data.get("charge_order_reference").isJsonNull() ? null : data.get("charge_order_reference").getAsString()); }
     /** Data financeira usada no lançamento do extrato, em segundos Unix UTC. */
     public Long getFinancialAt() { return (data.get("financial_at") == null || data.get("financial_at").isJsonNull() ? null : data.get("financial_at").getAsBigDecimal().longValueExact()); }
 }

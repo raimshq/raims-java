@@ -110,6 +110,41 @@ def webhook_assertions(spec):
     return {id(assertion) for assertions in candidates.values() for assertion in assertions}
 
 
+def has_presence_guards(schema):
+    """Recognize conjunctions of mutually exclusive pairs of declared object fields."""
+    clauses = schema["allOf"]
+    properties = schema.get("properties")
+    if schema.get("type") != "object" or not isinstance(properties, dict):
+        return False
+    if not isinstance(clauses, list) or not clauses:
+        return False
+    for clause in clauses:
+        if not isinstance(clause, dict) or set(clause) != {"not"}:
+            return False
+        exclusion = clause["not"]
+        if not isinstance(exclusion, dict) or set(exclusion) != {"required"}:
+            return False
+        fields = exclusion["required"]
+        if not isinstance(fields, list) or len(fields) != 2:
+            return False
+        left, right = fields
+        if left == right or any(not isinstance(field, str) or field not in properties for field in fields):
+            return False
+    return True
+
+
+def is_refined_text_map(schema):
+    """Keep optional text-map keys in the existing map type and in the validation schema."""
+    additional = schema.get("additionalProperties")
+    fields = schema.get("properties")
+    if not isinstance(additional, dict) or additional.get("type") != ["string", "null"]:
+        return False
+    return bool(fields) and not schema.get("required") and all(
+        isinstance(field, dict) and field.get("type") == additional["type"]
+        for field in fields.values()
+    )
+
+
 class Generator:
     def __init__(self):
         self.outputs = {}
@@ -172,7 +207,7 @@ class Generator:
                 self.resolve(value)
             if projection and ('oneOf' in value or 'anyOf' in value):
                 self.normalize(value)
-            if 'allOf' in value:
+            if 'allOf' in value and not has_presence_guards(value):
                 raise ValueError('Unsupported schema composition')
             for key, v in value.items():
                 self.validate(v, projection and key != 'not')
@@ -266,7 +301,7 @@ class Generator:
         if kind == 'array':
             return 'java.util.List<' + self.jtype(schema['items'], owner, field + 'Item', is_input, references) + '>'
         if kind == 'object':
-            if schema.get('properties'):
+            if schema.get('properties') and not is_refined_text_map(schema):
                 nested = owner + name(field)
                 if nested in self.schemas and self.schemas[nested] != schema:
                     raise ValueError('Nested schema collision: ' + nested)
