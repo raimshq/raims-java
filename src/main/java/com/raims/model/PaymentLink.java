@@ -6,9 +6,9 @@ public final class PaymentLink extends com.raims.ApiResource {
     public PaymentLink(com.google.gson.JsonObject data, com.raims.ApiResponse response) { super(data, response); }
     /** Identificador público do link de pagamento. */
     public String getId() { return (data.get("id") == null || data.get("id").isJsonNull() ? null : data.get("id").getAsString()); }
-    /** Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros. */
+    /** Identificador da cobrança. Retorna null enquanto o link aguarda o pagador. */
     public String getChargeId() { return (data.get("charge_id") == null || data.get("charge_id").isJsonNull() ? null : data.get("charge_id").getAsString()); }
-    /** URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link. */
+    /** URL do checkout hospedado. Permanece a mesma após a criação da cobrança. */
     public String getUrl() { return (data.get("url") == null || data.get("url").isJsonNull() ? null : data.get("url").getAsString()); }
     /** URL de retorno após a confirmação do pagamento, ou null quando não configurada. */
     public String getSuccessRedirectUrl() { return (data.get("success_redirect_url") == null || data.get("success_redirect_url").isJsonNull() ? null : data.get("success_redirect_url").getAsString()); }

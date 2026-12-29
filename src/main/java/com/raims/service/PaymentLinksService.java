@@ -4,17 +4,17 @@ package com.raims.service;
 public final class PaymentLinksService {
     private final com.raims.internal.ApiRequestor requestor;
     public PaymentLinksService(com.raims.internal.ApiRequestor requestor) { this.requestor = java.util.Objects.requireNonNull(requestor); }
-    /** Criar ou recuperar um link de pagamento. Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail. */
+    /** Criar link de pagamento. Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação. */
     public com.raims.model.PaymentLink create(com.raims.param.CreatePaymentLinkParams params) { return create(params, null); }
-    /** Criar ou recuperar um link de pagamento. Cria o link de uma cobrança existente ou retorna o mesmo link quando ele já existe. Informe charge_id. Um link novo começa ativo; reutilizar um link pausado preserva a pausa. Título, valor, vencimento e cliente vêm da cobrança. Esta requisição não cria outra cobrança, não emite pagamentos e não solicita e-mail. */
+    /** Criar link de pagamento. Cria um checkout com valor e prazo fixos. O pagador informa seus dados no checkout. Cliente e cobrança só são associados após a confirmação. Use a mesma chave de idempotência para repetir a criação. */
     public com.raims.model.PaymentLink create(com.raims.param.CreatePaymentLinkParams params, com.raims.RequestOptions options) {
         return requestor.request("CreatePaymentLink", java.util.Map.of(), params, options, com.raims.model.PaymentLink::new);
     }
-    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar. */
+    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada. */
     public com.raims.model.PaymentLinkListResponse list(com.raims.param.ListPaymentLinksParams params) { return list(params, null); }
-    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar. */
+    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada. */
     public com.raims.model.PaymentLinkListResponse list() { return list(null, null); }
-    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, pela ordem decrescente das cobranças vinculadas. Use charge_id para localizar o link de uma cobrança e page.next_after para continuar. */
+    /** Listar links de pagamento. Lista os links da empresa e do ambiente autenticado, do mais recente ao mais antigo. Inclui links aguardando o pagador. Use charge_id para filtrar pela cobrança vinculada. */
     public com.raims.model.PaymentLinkListResponse list(com.raims.param.ListPaymentLinksParams params, com.raims.RequestOptions options) {
         return requestor.request("ListPaymentLinks", java.util.Map.of(), params, options, com.raims.model.PaymentLinkListResponse::new);
     }

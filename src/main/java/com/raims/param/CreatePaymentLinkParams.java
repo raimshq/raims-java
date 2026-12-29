@@ -8,15 +8,25 @@ public final class CreatePaymentLinkParams extends com.raims.ApiParams {
 
     public static final class Builder {
         private final com.google.gson.JsonObject values = new com.google.gson.JsonObject();
-        /** Identificador da cobrança existente. O link utiliza o cliente, o valor e o vencimento dessa cobrança. */
-        public Builder setChargeId(String value) { values.add("charge_id", com.raims.ApiParams.value(value)); return this; }
-        /** URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente. */
+        /** Valor da compra em centavos de real. */
+        public Builder setAmountCents(long value) { values.add("amount_cents", com.raims.ApiParams.value(value)); return this; }
+        /** Validade do link em segundos Unix UTC. */
+        public Builder setDueDate(long value) { values.add("due_date", com.raims.ApiParams.value(value)); return this; }
+        /** Título mostrado no checkout. */
+        public Builder setTitle(String value) { values.add("title", com.raims.ApiParams.value(value)); return this; }
+        /** Descrição opcional da compra. */
+        public Builder setDescription(String value) { values.add("description", com.raims.ApiParams.value(value)); return this; }
+        public Builder setDescriptionNull() { values.add("description", com.google.gson.JsonNull.INSTANCE); return this; }
+        /** Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma. */
+        public Builder setExternalReference(String value) { values.add("external_reference", com.raims.ApiParams.value(value)); return this; }
+        public Builder setExternalReferenceNull() { values.add("external_reference", com.google.gson.JsonNull.INSTANCE); return this; }
+        /** URL de retorno após pagamento confirmado. */
         public Builder setSuccessRedirectUrl(String value) { values.add("success_redirect_url", com.raims.ApiParams.value(value)); return this; }
         public Builder setSuccessRedirectUrlNull() { values.add("success_redirect_url", com.google.gson.JsonNull.INSTANCE); return this; }
-        /** URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente. */
+        /** URL para voltar ao site. Voltar ao site preserva o link e a cobrança. */
         public Builder setCancelRedirectUrl(String value) { values.add("cancel_redirect_url", com.raims.ApiParams.value(value)); return this; }
         public Builder setCancelRedirectUrlNull() { values.add("cancel_redirect_url", com.google.gson.JsonNull.INSTANCE); return this; }
-        /** Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança. */
+        /** Meios aceitos no checkout. O padrão é Pix. */
         public Builder setPaymentMethodTypes(java.util.List<Long> value) { values.add("payment_method_types", com.raims.ApiParams.value(value)); return this; }
         public Builder setPaymentMethodTypesNull() { values.add("payment_method_types", com.google.gson.JsonNull.INSTANCE); return this; }
         public CreatePaymentLinkParams build() { return new CreatePaymentLinkParams(values); }
