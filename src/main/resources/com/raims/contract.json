@@ -1,7 +1,7 @@
 {
   "source": {
-    "revision": "624ea75ad77456ee88aa13d1ea0794574d359055",
-    "sha256": "67a0687f7f69f9908a87ce8c652cd597a10eab676429bd2b1eab1f8ac4ebb476"
+    "revision": "27cb63780cb6d651f7c1cb7c6af3cf2daf4b6ee7",
+    "sha256": "b817c33774059668359a94e33c5dfd3a0ba2fd57d475001eb51e2d6ebe32227f"
   },
   "services": {
     "accounts": {
@@ -1123,9 +1123,6 @@
       "idempotency": true,
       "maxBodyBytes": 16384,
       "responses": {
-        "200": {
-          "$ref": "#/components/schemas/PaymentLink"
-        },
         "201": {
           "$ref": "#/components/schemas/PaymentLink"
         }
@@ -10448,14 +10445,44 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "charge_id"
+        "amount_cents",
+        "due_date",
+        "title"
       ],
       "properties": {
-        "charge_id": {
+        "amount_cents": {
+          "type": "integer",
+          "format": "int64",
+          "minimum": 100,
+          "maximum": 999999999999,
+          "description": "Valor da compra em centavos de real."
+        },
+        "due_date": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Validade do link em segundos Unix UTC."
+        },
+        "title": {
           "type": "string",
-          "pattern": "^ch_[A-Za-z0-9]+$",
-          "maxLength": 100,
-          "description": "Identificador da cobrança existente. O link utiliza o cliente, o valor e o vencimento dessa cobrança."
+          "maxLength": 512,
+          "minLength": 1,
+          "description": "Título mostrado no checkout."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 512,
+          "description": "Descrição opcional da compra."
+        },
+        "external_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120,
+          "description": "Identificador da compra no seu sistema, gravado na cobrança quando o pagador confirma."
         },
         "success_redirect_url": {
           "type": [
@@ -10476,7 +10503,7 @@
               "maxLength": 2048
             }
           ],
-          "description": "URL HTTPS de retorno após o pagamento confirmado. Omitir, enviar null ou texto vazio preserva a URL existente.",
+          "description": "URL de retorno após pagamento confirmado.",
           "example": "https://loja.example.com/pagamento/concluido"
         },
         "cancel_redirect_url": {
@@ -10498,7 +10525,7 @@
               "maxLength": 2048
             }
           ],
-          "description": "URL HTTPS para voltar ao seu site. Esse retorno não cancela a cobrança. Omitir, enviar null ou texto vazio preserva a URL existente.",
+          "description": "URL para voltar ao site. Voltar ao site preserva o link e a cobrança.",
           "example": "https://loja.example.com/carrinho"
         },
         "payment_method_types": {
@@ -10520,7 +10547,7 @@
           "minItems": 1,
           "maxItems": 2,
           "uniqueItems": true,
-          "description": "Meios permitidos no link. Omitir preserva a configuração; null remove a configuração própria. Uma lista limita os meios do checkout e não amplia os permitidos pela cobrança.",
+          "description": "Meios aceitos no checkout. O padrão é Pix.",
           "example": [
             1,
             2
@@ -10549,14 +10576,17 @@
           "description": "Identificador público do link de pagamento."
         },
         "charge_id": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^ch_[A-Za-z0-9]+$",
-          "description": "Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros."
+          "description": "Identificador da cobrança. Retorna null enquanto o link aguarda o pagador."
         },
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link."
+          "description": "URL do checkout hospedado. Permanece a mesma após a criação da cobrança."
         },
         "success_redirect_url": {
           "type": [
@@ -10660,14 +10690,17 @@
           "description": "Identificador público do link de pagamento."
         },
         "charge_id": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "pattern": "^ch_[A-Za-z0-9]+$",
-          "description": "Identificador da cobrança vinculada. Consulte a cobrança para obter seus dados financeiros."
+          "description": "Identificador da cobrança. Retorna null enquanto o link aguarda o pagador."
         },
         "url": {
           "type": "string",
           "format": "uri",
-          "description": "URL do checkout dessa cobrança. Repetir a criação reutiliza o mesmo link."
+          "description": "URL do checkout hospedado. Permanece a mesma após a criação da cobrança."
         },
         "success_redirect_url": {
           "type": [
