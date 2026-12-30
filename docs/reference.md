@@ -22,6 +22,7 @@ Generated from the pinned public contract. Parameters use `builder()`; omitted f
 | `charges().retrievePayment` | `GET /v1/charges/{id}/payment` | `none` | `PaymentReceipt` | No |
 | `charges().retrieveReceipt` | `GET /v1/charges/{id}/receipt` | `none` | `FinancialDocument` | No |
 | `charges().retrieveBoleto` | `GET /v1/charges/{id}/boleto` | `none` | `FinancialDocument` | No |
+| `charges().retrieveBoletoLimits` | `GET /v1/charges/boleto/limits` | `none` | `BoletoLimits` | No |
 | `charges().createRefund` | `POST /v1/charges/{id}/refunds` | `CreateRefundParams` | `Refund` | Yes |
 | `charges().listRefunds` | `GET /v1/charges/{id}/refunds` | `ListChargeRefundsParams` | `RefundListResponse` | No |
 | `charges().retrieveRefundEligibility` | `GET /v1/charges/{id}/refund_eligibility` | `none` | `RefundEligibility` | No |
