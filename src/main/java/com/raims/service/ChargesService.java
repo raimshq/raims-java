@@ -54,6 +54,12 @@ public final class ChargesService {
     public com.raims.model.FinancialDocument retrieveBoleto(String id, com.raims.RequestOptions options) {
         return requestor.request("GetChargeBoleto", java.util.Map.of("id", id), null, options, com.raims.model.FinancialDocument::new);
     }
+    /** Consultar cota mensal de boleto. Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null. */
+    public com.raims.model.BoletoLimits retrieveBoletoLimits() { return retrieveBoletoLimits(null); }
+    /** Consultar cota mensal de boleto. Consulte a cota de emissão da empresa autenticada. Em Produção, a competência acompanha o mês civil de São Paulo. A consulta não reserva uma vaga. No Sandbox, limits é null. */
+    public com.raims.model.BoletoLimits retrieveBoletoLimits(com.raims.RequestOptions options) {
+        return requestor.request("GetBoletoLimits", java.util.Map.of(), null, options, com.raims.model.BoletoLimits::new);
+    }
     /** Solicitar estorno. Solicita a devolução integral ou parcial de um pagamento Pix recebido. Em Produção, o valor retorna à conta de origem e uma solicitação aceita ainda precisa de confirmação. No Sandbox, a simulação conclui na própria requisição, sem movimentar dinheiro real. */
     public com.raims.model.Refund createRefund(String id, com.raims.param.CreateRefundParams params) { return createRefund(id, params, null); }
     /** Solicitar estorno. Solicita a devolução integral ou parcial de um pagamento Pix recebido. Em Produção, o valor retorna à conta de origem e uma solicitação aceita ainda precisa de confirmação. No Sandbox, a simulação conclui na própria requisição, sem movimentar dinheiro real. */
